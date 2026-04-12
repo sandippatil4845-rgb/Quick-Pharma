@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Product Details - QuickPharma">
+    <title>Product Details - QuickPharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .product-detail-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 500px;
+            background: var(--bg-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .product-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .product-info h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .product-category {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .star-rating {
+            color: #fbbf24;
+            font-size: 1.1rem;
+        }
+
+        .rating-count {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .current-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .original-price {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+        }
+
+        .discount-badge {
+            background: var(--danger);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .stock-status {
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stock-status.in-stock {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .stock-status.low-stock {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .stock-status.out-of-stock {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .product-description {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .product-specs {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        .spec-value {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .quantity-display {
+            width: 60px;
+            text-align: center;
+            font-weight: 600;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .action-buttons .btn {
+            flex: 1;
+            text-align: center;
+            font-size: 1rem;
+            padding: 15px;
+        }
+
+        .benefits {
+            background: var(--primary-light);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+
+        .benefits h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .benefit-item i {
+            color: var(--primary);
+            min-width: 20px;
+            margin-top: 2px;
+        }
+
+        .reviews-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .review-item {
+            padding: 20px;
+            background: var(--bg-light);
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .review-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .review-text {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .product-detail-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .product-info h2 {
+                font-size: 1.5rem;
+            }
+
+            .current-price {
+                font-size: 1.5rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .product-image {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PRELOADER -->
+    <div id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="../" class="logo">QuickPharma</a>
+            <div class="nav-links">
+                <a href="../">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="account.html" class="cart-icon"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section-padding">
+            <div class="container">
+                <!-- BREADCRUMB -->
+                <div style="margin-bottom: 30px; display: flex; align-items: center; gap: 10px; color: var(--text-light);">
+                    <a href="../" style="color: var(--primary); text-decoration: none;">Home</a>
+                    <i class="fas fa-chevron-right" style="font-size: 0.8rem;"></i>
+                    <a href="products.html" style="color: var(--primary); text-decoration: none;">Products</a>
+                    <i class="fas fa-chevron-right" style="font-size: 0.8rem;"></i>
+                    <span id="breadcrumbProduct">Product Detail</span>
+                </div>
+
+                <!-- PRODUCT DETAILS -->
+                <div class="product-detail-container">
+                    <!-- PRODUCT IMAGE -->
+                    <div class="product-image">
+                        <img id="productImage" src="" alt="Product Image">
+                    </div>
+
+                    <!-- PRODUCT INFO -->
+                    <div class="product-info">
+                        <div class="product-category" id="productCategory"></div>
+                        <h2 id="productName"></h2>
+
+                        <!-- RATING -->
+                        <div class="product-rating">
+                            <div class="star-rating" id="productRating"></div>
+                            <span class="rating-count" id="ratingCount"></span>
+                        </div>
+
+                        <!-- PRICE -->
+                        <div class="product-price">
+                            <span class="current-price" id="currentPrice"></span>
+                            <span class="original-price" id="originalPrice"></span>
+                            <span class="discount-badge" id="discountBadge"></span>
+                        </div>
+
+                        <!-- STOCK STATUS -->
+                        <div class="stock-status" id="stockStatus"></div>
+
+                        <!-- DESCRIPTION -->
+                        <p class="product-description" id="productDescription"></p>
+
+                        <!-- SPECIFICATIONS -->
+                        <div class="product-specs">
+                            <h4 style="margin-bottom: 15px;">Specifications</h4>
+                            <div class="spec-item">
+                                <span class="spec-label">Dosage</span>
+                                <span class="spec-value" id="specDosage">-</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Manufacturer</span>
+                                <span class="spec-value" id="specManufacturer">-</span>
+                            </div>
+                            <div class="spec-item">
+                                <span class="spec-label">Stock Available</span>
+                                <span class="spec-value" id="specStock">-</span>
+                            </div>
+                        </div>
+
+                        <!-- QUANTITY SELECTOR -->
+                        <div>
+                            <label style="display: block; margin-bottom: 10px; font-weight: 500;">Quantity</label>
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                                <div class="quantity-display" id="quantityDisplay">1</div>
+                                <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                            </div>
+                        </div>
+
+                        <!-- ACTION BUTTONS -->
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="addToCartDetail()">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </button>
+                            <button class="btn btn-outline" onclick="location.href='products.html'">
+                                <i class="fas fa-arrow-left"></i> Continue Shopping
+                            </button>
+                        </div>
+
+                        <!-- BENEFITS -->
+                        <div class="benefits">
+                            <h4><i class="fas fa-check-circle"></i> Why Choose QuickPharma?</h4>
+                            <div class="benefit-item">
+                                <i class="fas fa-check"></i>
+                                <span>100% Genuine Products - Directly from manufacturers</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-check"></i>
+                                <span>Fast Delivery - Same day in metro cities</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-check"></i>
+                                <span>Secure Checkout - Multiple payment options</span>
+                            </div>
+                            <div class="benefit-item">
+                                <i class="fas fa-check"></i>
+                                <span>Licensed Pharmacists - Available 24/7 for support</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REVIEWS SECTION -->
+                <div class="reviews-section">
+                    <h3 style="margin-bottom: 30px;">Customer Reviews</h3>
+                    <div id="reviewsContainer"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About QuickPharma</h4>
+                    <p>Your trusted online pharmacy.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <a href="https://wa.me/919511738045" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 QuickPharma. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+    <a href="https://wa.me/919511738045" class="whatsapp-btn" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="../js/app.js"></script>
+    <script>
+        let currentProduct = null;
+        let quantity = 1;
+
+        async function loadProductDetail() {
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get('id');
+
+            if (!productId) {
+                showAlert('Product not found', 'error');
+                setTimeout(() => location.href = 'products.html', 2000);
+                return;
+            }
+
+            const products = await loadProducts();
+            currentProduct = products.find(p => p.id == productId);
+
+            if (!currentProduct) {
+                showAlert('Product not found', 'error');
+                setTimeout(() => location.href = 'products.html', 2000);
+                return;
+            }
+
+            displayProductDetail();
+            displayReviews();
+        }
+
+        function displayProductDetail() {
+            document.getElementById('productImage').src = currentProduct.image;
+            document.getElementById('productName').textContent = currentProduct.name;
+            document.getElementById('breadcrumbProduct').textContent = currentProduct.name;
+            document.getElementById('productCategory').textContent = currentProduct.category;
+            document.getElementById('productDescription').textContent = currentProduct.description;
+
+            // Rating
+            const ratingStars = '★'.repeat(Math.floor(currentProduct.rating)) + '☆'.repeat(5 - Math.floor(currentProduct.rating));
+            document.getElementById('productRating').textContent = ratingStars;
+            document.getElementById('ratingCount').textContent = `${currentProduct.rating} out of 5 (${Math.floor(Math.random() * 500) + 50} reviews)`;
+
+            // Price
+            const discount = Math.round(((currentProduct.originalPrice - currentProduct.price) / currentProduct.originalPrice) * 100);
+            document.getElementById('currentPrice').textContent = `₹${currentProduct.price}`;
+            document.getElementById('originalPrice').textContent = `₹${currentProduct.originalPrice}`;
+            document.getElementById('discountBadge').textContent = `-${discount}%`;
+
+            // Stock Status
+            const stockElement = document.getElementById('stockStatus');
+            if (currentProduct.stock > 10) {
+                stockElement.className = 'stock-status in-stock';
+                stockElement.innerHTML = '<i class="fas fa-check-circle"></i> In Stock';
+            } else if (currentProduct.stock > 0) {
+                stockElement.className = 'stock-status low-stock';
+                stockElement.innerHTML = '<i class="fas fa-exclamation-circle"></i> Only ' + currentProduct.stock + ' left!';
+            } else {
+                stockElement.className = 'stock-status out-of-stock';
+                stockElement.innerHTML = '<i class="fas fa-times-circle"></i> Out of Stock';
+            }
+
+            // Specifications
+            document.getElementById('specDosage').textContent = currentProduct.dosage || 'N/A';
+            document.getElementById('specManufacturer').textContent = currentProduct.manufacturer || 'N/A';
+            document.getElementById('specStock').textContent = currentProduct.stock + ' units';
+        }
+
+        function increaseQuantity() {
+            if (quantity < currentProduct.stock) {
+                quantity++;
+                document.getElementById('quantityDisplay').textContent = quantity;
+            }
+        }
+
+        function decreaseQuantity() {
+            if (quantity > 1) {
+                quantity--;
+                document.getElementById('quantityDisplay').textContent = quantity;
+            }
+        }
+
+        function addToCartDetail() {
+            if (currentProduct.stock <= 0) {
+                showAlert('This product is out of stock', 'error');
+                return;
+            }
+
+            for (let i = 0; i < quantity; i++) {
+                addToCart(currentProduct.id);
+            }
+            quantity = 1;
+            document.getElementById('quantityDisplay').textContent = quantity;
+        }
+
+        function displayReviews() {
+            const reviews = [
+                { author: 'Rajesh Kumar', text: 'Great quality medicine! Received within 24 hours. Will order again.', rating: 5 },
+                { author: 'Priya Singh', text: 'Excellent service and genuine products. Highly recommended.', rating: 4.5 },
+                { author: 'Amit Patel', text: 'Very professional team. Quick delivery and good pricing.', rating: 5 },
+                { author: 'Neha Sharma', text: 'Good product quality, delivery was on time. Good packaging.', rating: 4 }
+            ];
+
+            const container = document.getElementById('reviewsContainer');
+            container.innerHTML = reviews.map(review => `
+                <div class="review-item">
+                    <div class="review-header">
+                        <span class="review-author"><i class="fas fa-user-circle" style="margin-right: 8px;"></i>${review.author}</span>
+                        <span class="review-date">${Math.floor(Math.random() * 60) + 1} days ago</span>
+                    </div>
+                    <div style="color: #fbbf24; margin-bottom: 10px;">
+                        ${'★'.repeat(Math.floor(review.rating))}${review.rating % 1 ? '½' : ''}${'☆'.repeat(5 - Math.ceil(review.rating))}
+                    </div>
+                    <p class="review-text">${review.text}</p>
+                </div>
+            `).join('');
+        }
+
+        // Load product on page load
+        window.addEventListener('load', () => {
+            setTimeout(loadProductDetail, 500);
+        });
+    </script>
+</body>
+</html>

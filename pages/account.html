@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="My Account - QuickPharma">
+    <title>My Account - QuickPharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- PRELOADER -->
+    <div id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="../" class="logo">QuickPharma</a>
+            <div class="nav-links">
+                <a href="../">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="account.html" class="cart-icon" title="Account">
+                    <i class="fas fa-user"></i>
+                </a>
+                <a href="cart.html" class="cart-icon" title="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main style="min-height: 100vh;">
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>My Account</h2>
+                    <p>Manage your profile and orders</p>
+                </div>
+
+                <div id="notLoggedIn" style="display: none; background: var(--bg-white); padding: 40px; border-radius: 12px; text-align: center; box-shadow: var(--shadow);">
+                    <i class="fas fa-lock-open" style="font-size: 3rem; color: var(--text-light); margin-bottom: 20px; display: block;"></i>
+                    <h3 style="margin-bottom: 10px;">Please Log In</h3>
+                    <p style="color: var(--text-light); margin-bottom: 25px;">You need to be logged in to view your account details and orders.</p>
+                    <div style="display: flex; gap: 15px; justify-content: center;">
+                        <a href="login.html" class="btn btn-primary">Login</a>
+                        <a href="register.html" class="btn btn-outline">Register</a>
+                    </div>
+                </div>
+
+                <div id="loggedInContent" style="display: none;">
+                    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px;">
+                        <!-- PROFILE CARD -->
+                        <div style="background: var(--bg-white); padding: 30px; border-radius: 12px; box-shadow: var(--shadow); height: fit-content;">
+                            <div style="text-align: center;">
+                                <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; margin: 0 auto 20px; font-weight: 700;" id="userInitial">U</div>
+                                <h3 style="margin-bottom: 5px;" id="userName">User Name</h3>
+                                <p style="color: var(--text-light); margin-bottom: 20px;" id="userEmail">user@example.com</p>
+                            </div>
+                            <button onclick="logoutUser(); location.reload();" class="btn btn-outline" style="width: 100%; text-align: center;">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+
+                        <!-- ORDERS -->
+                        <div>
+                            <h3 style="margin-bottom: 20px;">Recent Orders</h3>
+                            <div id="ordersContainer"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About QuickPharma</h4>
+                    <p>Your trusted online pharmacy for genuine medicines.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <a href="https://wa.me/919511738045" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 QuickPharma. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+    <a href="https://wa.me/919511738045" class="whatsapp-btn" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="../js/app.js"></script>
+    <script>
+        function displayAccountPage() {
+            if (!isLoggedIn()) {
+                document.getElementById('notLoggedIn').style.display = 'block';
+                document.getElementById('loggedInContent').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('notLoggedIn').style.display = 'none';
+            document.getElementById('loggedInContent').style.display = 'block';
+
+            // Display user info
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('userInitial').textContent = currentUser.name.charAt(0).toUpperCase();
+
+            // Display orders
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const userOrders = orders.filter(o => o.email === currentUser.email);
+            const ordersContainer = document.getElementById('ordersContainer');
+
+            if (userOrders.length === 0) {
+                ordersContainer.innerHTML = '<p style="color: var(--text-light); text-align: center; padding: 40px;">No orders yet. <a href="products.html" style="color: var(--primary); font-weight: 600;">Start shopping</a></p>';
+                return;
+            }
+
+            ordersContainer.innerHTML = '';
+            userOrders.forEach(order => {
+                const orderDiv = document.createElement('div');
+                orderDiv.style.cssText = 'background: var(--bg-white); padding: 20px; border-radius: 12px; margin-bottom: 15px; box-shadow: var(--shadow);';
+                orderDiv.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                        <div>
+                            <h4 style="margin-bottom: 5px;">Order #${order.id}</h4>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">${order.date}</p>
+                        </div>
+                        <span style="background: var(--primary-light); color: var(--primary); padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">${order.status}</span>
+                    </div>
+                    <div style="padding-bottom: 15px; border-bottom: 1px solid var(--border);">
+                        <p style="font-size: 0.9rem; color: var(--text-light); margin-bottom: 8px;">${order.items.length} item(s)</p>
+                        <p style="font-weight: 600; color: var(--primary);">Total: ₹${order.total + (order.total > 500 ? 0 : 50) - Math.floor(order.total * 0.1)}</p>
+                    </div>
+                    <button class="btn btn-outline btn-small" style="margin-top: 12px;" onclick="viewOrderDetails(${order.id})">View Details</button>
+                `;
+                ordersContainer.appendChild(orderDiv);
+            });
+        }
+
+        function viewOrderDetails(orderId) {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const order = orders.find(o => o.id === orderId);
+            if (order) {
+                alert(`Order #${order.id}\n\nItems:\n${order.items.map(i => `- ${i.name} x${i.quantity}: ₹${i.price * i.quantity}`).join('\n')}\n\nStatus: ${order.status}\nDelivery Address: ${order.address}, ${order.city}`);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', displayAccountPage);
+    </script>
+</body>
+</html>

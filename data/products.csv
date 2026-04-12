@@ -1,0 +1,21 @@
+id,name,category,price,originalPrice,image,description,rating,stock,dosage,manufacturer
+1,Paracetamol 650mg,Medicines,45,75,https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80,Relief from fever and pain. Safe and effective for daily use.,4.8,150,650mg,Standard
+2,Cold & Cough Syrup,Medicines,110,180,https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&q=80,Fast relief from cough congestion and sore throat. Proven formula with natural ingredients.,4.7,120,200ml,TrustCare
+3,Vitamin D Capsules,Medicines,180,320,https://images.unsplash.com/photo-1550572017-edd951aa8ca9?w=400&q=80,Support immunity and bone health. Essential daily supplement with natural absorption.,4.9,200,1000IU,VitaMax
+4,Blood Pressure Monitor,Devices,1350,2200,https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=400&q=80,Easy home monitoring for regular health checks. Digital display with memory storage.,4.6,80,Digital,MediCare
+5,Hand Sanitizer,Hygiene,90,150,https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=400&q=80,Travel-size sanitizer for clean hands anytime. Alcohol-based with aloe vera.,4.5,250,100ml,CleanGuard
+6,Digital Thermometer,Devices,280,450,https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&q=80,Quick and accurate temperature readings in seconds. Waterproof infrared technology.,4.8,100,Digital,ThermoMax
+7,Gentle Face Wash,Personal Care,135,220,https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&q=80,Cleanse skin with mild soothing formula. Dermatologist tested for all skin types.,4.7,180,100ml,SkinCare+
+8,Herbal Shampoo,Personal Care,180,300,https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&q=80,Nourishing hair care with natural herbs. Promotes scalp health and shine.,4.6,150,200ml,HerbEssence
+9,Moisturizing Lotion,Personal Care,220,380,https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&q=80,Light hydration for soft healthy skin. Non-greasy with vitamin E enriched.,4.8,120,200ml,NaturalGlow
+10,Baby Lotion,Baby Care,135,220,https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=400&q=80,Gentle moisture for delicate baby skin. Hypoallergenic and tear-tested.,4.9,140,100ml,BabyCare+
+11,Baby Shampoo,Baby Care,95,160,https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=400&q=80,Soft cleansing for baby's delicate hair. pH balanced and tear-free formula.,4.8,160,100ml,SoftBaby
+12,Baby Diapers,Baby Care,380,620,https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=400&q=80,Comfortable protection for active babies. Wetness indicator and soft core.,4.7,100,Size M (6-11kg),DryComfort
+13,Multivitamin Tablets,Medicines,280,450,https://images.unsplash.com/photo-1550572017-edd951aa8ca9?w=400&q=80,Complete nutrition with 22 vital ingredients. Boosts immunity and energy.,4.8,180,Tablets,HealthPlus
+14,Aspirin 75mg,Medicines,65,110,https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80,Heart health support for daily wellness. Clinically proven formulation.,4.6,200,75mg,CardioGuard
+15,Cough Drops,Medicines,45,80,https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&q=80,Quick throat relief with cooling sensation. Soothing honey and menthol blend.,4.7,250,30g,ThroCare
+16,First Aid Kit,Devices,650,1050,https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=400&q=80,Complete home emergency kit with essential medical supplies. Compact portable design.,4.7,60,45 items,SafeKit
+17,Antiseptic Lotion,Hygiene,120,200,https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=400&q=80,Effective wound care and skin protection. Fast-acting germicide formula.,4.8,160,100ml,SteriCare
+18,Yoga Mat,Fitness,450,750,https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80,Non-slip exercise mat for home workouts. Eco-friendly TPE material.,4.6,90,6mm thick,FitActive
+19,Protein Powder,Nutrition,650,1100,https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400&q=80,High-quality whey protein with amino acids. Supports muscle recovery and growth.,4.8,110,500g,NutriPower
+20,Aloe Vera Gel,Personal Care,180,300,https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400&q=80,Pure aloe vera for skin healing and hydration. Soothing and cooling effect.,4.7,140,100ml,AloeNature

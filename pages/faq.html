@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FAQ - QuickPharma">
+    <title>FAQ - QuickPharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .faq-item {
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: var(--bg-white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .faq-question:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .faq-question.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .faq-question.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: var(--bg-light);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .faq-answer.active {
+            max-height: 400px;
+            padding: 20px;
+        }
+
+        .faq-answer p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- PRELOADER -->
+    <div id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="../" class="logo">QuickPharma</a>
+            <div class="nav-links">
+                <a href="../">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="account.html" class="cart-icon"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Find answers to common questions about QuickPharma</p>
+                </div>
+
+                <div style="max-width: 900px; margin: 0 auto; margin-top: 50px;">
+                    <!-- ABOUT MEDICINES -->
+                    <h3 style="margin-bottom: 20px; color: var(--primary);"><i class="fas fa-pills"></i> About Medicines</h3>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Are all medicines available on QuickPharma genuine?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we ensure 100% genuine medicines. All our products are sourced directly from authorized manufacturers and distributors. We maintain strict quality checks and proper storage conditions. Each product comes with manufacturer details and expiry dates clearly visible.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Do I need a prescription for all medicines?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Some medicines require a valid prescription, while others are available over-the-counter. We clearly indicate which products require a prescription on their product page. You can upload your prescription during checkout or via our prescription upload page for restricted medicines.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Can I check the medicine's expiry date before ordering?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we ensure that all medicines have a minimum of 6 months validity at the time of delivery. The expiry date is mentioned on each product listing and during checkout. If you receive an expired or near-expiry medicine, we offer a full refund or replacement.</p>
+                        </div>
+                    </div>
+
+                    <!-- DELIVERY -->
+                    <h3 style="margin-bottom: 20px; margin-top: 40px; color: var(--primary);"><i class="fas fa-truck"></i> Delivery & Shipping</h3>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>What is the delivery time?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We offer same-day delivery in metro cities for orders placed before 12 PM and next-day delivery for other areas. The delivery time depends on your location and the availability of items. You'll receive a tracking link and estimated delivery time once your order is confirmed.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Do you deliver on weekends and holidays?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we deliver on weekends and most public holidays. However, delivery may be delayed on major national holidays. You can check the estimated delivery date during checkout based on your location and the selected delivery slot.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Is there a delivery charge?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Delivery charges are calculated based on your location and the weight of the order. We offer FREE delivery on orders above ₹500 in most areas. The exact delivery charge will be displayed during checkout before you complete your payment.</p>
+                        </div>
+                    </div>
+
+                    <!-- PAYMENTS -->
+                    <h3 style="margin-bottom: 20px; margin-top: 40px; color: var(--primary);"><i class="fas fa-wallet"></i> Payment & Orders</h3>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>What payment methods do you accept?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We accept multiple payment methods including Credit/Debit Cards, UPI, Digital Wallets (Google Pay, PhonePe, Paytm), and Cash on Delivery (COD). All online payments are secured with SSL encryption and fraud protection. Choose your preferred payment method during checkout.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Is my payment information secure?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we use industry-standard SSL encryption and PCI-DSS compliance to protect your payment information. Your credit/debit card details are never stored on our servers. All transactions are processed through secure payment gateways with advanced fraud detection systems.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Can I cancel or modify my order?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can cancel or modify your order within 30 minutes of placing it through your account. After 30 minutes, your order goes to our fulfillment system and cannot be modified. However, you can cancel it and request a refund, which will be processed within 5-7 business days.</p>
+                        </div>
+                    </div>
+
+                    <!-- ACCOUNT & PRIVACY -->
+                    <h3 style="margin-bottom: 20px; margin-top: 40px; color: var(--primary);"><i class="fas fa-lock"></i> Account & Privacy</h3>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>How do I create an account?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Click on the "Register" button on our website and fill in your details (name, email, and password). Verify your email address through the confirmation link sent to your inbox. Once verified, your account is ready to use. You can now browse products and place orders.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>Is my personal information secure?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we take data security seriously. Your personal information is encrypted and stored securely. We comply with all privacy regulations and never share your information with third parties without your consent. You can read our full Privacy Policy for more details on our website.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>How do I track my order?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Once your order is confirmed, you'll receive a tracking link via email and SMS. You can also track your orders in real-time from your account page under "My Orders". The tracking will show the current status of your delivery and estimated delivery time.</p>
+                        </div>
+                    </div>
+
+                    <!-- RETURNS & REFUNDS -->
+                    <h3 style="margin-bottom: 20px; margin-top: 40px; color: var(--primary);"><i class="fas fa-undo"></i> Returns & Refunds</h3>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>What is your return policy?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We offer a 15-day return/refund policy from the date of delivery. Products must be unopened and unused in original packaging. Medicines cannot be returned for safety reasons unless they are damaged or expired. Log in to your account and request a return through the "My Orders" section.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>How long does a refund take?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Refunds are processed within 5-7 business days after we receive and inspect your returned items. The refunded amount will be credited back to your original payment method. For bank transfers, it may take an additional 2-3 days for the funds to appear in your account.</p>
+                        </div>
+                    </div>
+
+                    <!-- SUPPORT -->
+                    <h3 style="margin-bottom: 20px; margin-top: 40px; color: var(--primary);"><i class="fas fa-headset"></i> Support & Contact</h3>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>How can I contact customer support?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>You can contact us through multiple channels: WhatsApp (+91 9511738045), Email (info@quickpharma.com), or visit our Contact Us page. Our support team is available 24/7 to assist you with any queries or issues. Chat support is also available on our website.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(this)">
+                            <span>What are your customer support hours?</span>
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Our customer support team is available 24 hours a day, 7 days a week. You can reach us through WhatsApp, email, or our contact form at any time. We aim to respond within 24 hours for email inquiries and immediately for WhatsApp messages.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About QuickPharma</h4>
+                    <p>Your trusted online pharmacy.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <a href="https://wa.me/919511738045" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 QuickPharma. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+    <a href="https://wa.me/919511738045" class="whatsapp-btn" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="../js/app.js"></script>
+    <script>
+        function toggleFAQ(element) {
+            const question = element;
+            const answer = question.nextElementSibling;
+            
+            // Close other FAQs
+            document.querySelectorAll('.faq-question.active').forEach(q => {
+                if (q !== question) {
+                    q.classList.remove('active');
+                    q.nextElementSibling.classList.remove('active');
+                }
+            });
+
+            // Toggle current FAQ
+            question.classList.toggle('active');
+            answer.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Special Offers - QuickPharma">
+    <title>Special Offers - QuickPharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .offer-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .offer-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .offer-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .offer-card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .offer-card:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .offer-card:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .offer-card-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            gap: 20px;
+        }
+
+        .offer-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .offer-code {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-family: monospace;
+            margin: 15px 0;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        .offer-description {
+            opacity: 0.95;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .offer-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .countdown {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 200px;
+            backdrop-filter: blur(10px);
+        }
+
+        .countdown-item {
+            display: inline-block;
+            margin: 0 10px;
+            text-align: center;
+        }
+
+        .countdown-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .promo-banner {
+            background: linear-gradient(135deg, var(--secondary) 0%, #5b9eff 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .promo-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .offer-card-content {
+                flex-direction: column;
+            }
+
+            .countdown {
+                min-width: auto;
+                width: 100%;
+            }
+        }
+
+        .btn-copy {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        .btn-copy:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: white;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(20px);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PRELOADER -->
+    <div id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="../" class="logo">QuickPharma</a>
+            <div class="nav-links">
+                <a href="../">Home</a>
+                <a href="products.html">Products</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="account.html" class="cart-icon"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Special Offers & Discounts</h2>
+                    <p>Save big with our exclusive limited-time offers</p>
+                </div>
+
+                <!-- PROMO BANNER -->
+                <div class="promo-banner" style="margin-top: 50px; margin-bottom: 50px;">
+                    <h2>🎉 New Year, New You!</h2>
+                    <p style="font-size: 1.1rem; margin-bottom: 15px;">Up to 50% OFF on selected wellness products</p>
+                    <button class="btn btn-white" onclick="location.href='products.html'" style="background: white; color: var(--secondary);">
+                        <i class="fas fa-shopping-bag"></i> Shop Now
+                    </button>
+                </div>
+
+                <!-- OFFERS LIST -->
+                <div class="offers-grid">
+                    <!-- OFFER 1: FREE DELIVERY -->
+                    <div class="offer-card">
+                        <div class="offer-card-content">
+                            <div class="offer-info">
+                                <h3><i class="fas fa-truck"></i> Free Delivery</h3>
+                                <p class="offer-description">Get FREE delivery on orders above ₹500. No minimum purchase for registered users.</p>
+                                <div>
+                                    <span class="offer-badge"><i class="fas fa-check-circle"></i> Active</span>
+                                </div>
+                            </div>
+                            <div class="countdown">
+                                <span style="font-size: 1.2rem; display: block; margin-bottom: 10px;">Always Active</span>
+                                <span style="opacity: 0.9;">No code needed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OFFER 2: FIRST ORDER DISCOUNT -->
+                    <div class="offer-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="offer-card-content">
+                            <div class="offer-info">
+                                <h3><i class="fas fa-gift"></i> First Order Discount</h3>
+                                <p class="offer-description">Get 20% OFF on your first order! Apply code at checkout.</p>
+                                <div class="offer-code">NEW20</div>
+                                <button class="btn-copy" onclick="copyCode('NEW20')"><i class="fas fa-copy"></i> Copy Code</button>
+                            </div>
+                            <div class="countdown" id="timer1">
+                                <div class="countdown-item">
+                                    <span class="countdown-value" id="days1">30</span>
+                                    <span class="countdown-label">Days</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OFFER 3: MONTHLY HEALTH SPECIAL -->
+                    <div class="offer-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="offer-card-content">
+                            <div class="offer-info">
+                                <h3><i class="fas fa-heart"></i> Monthly Health Special</h3>
+                                <p class="offer-description">Vitamin & Supplement Mega Sale - Save 30% on all vitamin packs!</p>
+                                <div class="offer-code">VITAMINX30</div>
+                                <button class="btn-copy" onclick="copyCode('VITAMINX30')"><i class="fas fa-copy"></i> Copy Code</button>
+                            </div>
+                            <div class="countdown" id="timer2">
+                                <div class="countdown-item">
+                                    <span class="countdown-value" id="days2">15</span>
+                                    <span class="countdown-label">Days</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OFFER 4: FAMILY PACK DEALS -->
+                    <div class="offer-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="offer-card-content">
+                            <div class="offer-info">
+                                <h3><i class="fas fa-users"></i> Family Pack Deals</h3>
+                                <p class="offer-description">Buy 3 or more items and get 25% OFF on your entire cart!</p>
+                                <div class="offer-code">FAMILY25</div>
+                                <button class="btn-copy" onclick="copyCode('FAMILY25')"><i class="fas fa-copy"></i> Copy Code</button>
+                            </div>
+                            <div class="countdown" id="timer3">
+                                <div class="countdown-item">
+                                    <span class="countdown-value" id="days3">20</span>
+                                    <span class="countdown-label">Days</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OFFER 5: BABY CARE DISCOUNT -->
+                    <div class="offer-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <div class="offer-card-content">
+                            <div class="offer-info">
+                                <h3><i class="fas fa-baby"></i> Baby Care Special</h3>
+                                <p class="offer-description">Premium baby products at unbeatable prices - 35% OFF on all baby care items!</p>
+                                <div class="offer-code">BABYCARE35</div>
+                                <button class="btn-copy" onclick="copyCode('BABYCARE35')"><i class="fas fa-copy"></i> Copy Code</button>
+                            </div>
+                            <div class="countdown" id="timer4">
+                                <div class="countdown-item">
+                                    <span class="countdown-value" id="days4">7</span>
+                                    <span class="countdown-label">Days</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OFFER 6: WEEKEND BONANZA -->
+                    <div class="offer-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: var(--text-dark);">
+                        <div class="offer-card-content">
+                            <div class="offer-info">
+                                <h3><i class="fas fa-star"></i> Weekend Bonanza</h3>
+                                <p class="offer-description" style="color: var(--text-dark);">Every weekend - 15% Extra OFF on top of existing discounts!</p>
+                                <div class="offer-code" style="color: var(--primary);">WEEKEND15</div>
+                                <button class="btn-copy" onclick="copyCode('WEEKEND15')" style="color: var(--text-dark);"><i class="fas fa-copy"></i> Copy Code</button>
+                            </div>
+                            <div class="countdown" id="timer5" style="color: var(--text-dark);">
+                                <div class="countdown-item">
+                                    <span class="countdown-value" id="days5">2</span>
+                                    <span class="countdown-label">Days</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TERMS -->
+                <div style="margin-top: 50px; padding: 20px; background: var(--bg-light); border-radius: 8px; text-align: center;">
+                    <h4 style="margin-bottom: 10px;">📋 Terms & Conditions</h4>
+                    <p style="color: var(--text-light);">
+                        • Offers are valid only on QuickPharma website and app<br>
+                        • One coupon code per transaction<br>
+                        • Offers cannot be combined with other promotional codes<br>
+                        • Discounts are applied at checkout before payment<br>
+                        • Offers may change without prior notice
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About QuickPharma</h4>
+                    <p>Your trusted online pharmacy.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <a href="https://wa.me/919511738045" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 QuickPharma. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+    <a href="https://wa.me/919511738045" class="whatsapp-btn" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="../js/app.js"></script>
+    <script>
+        function copyCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                showAlert('Promo code ' + code + ' copied to clipboard!', 'success');
+            });
+        }
+
+        function updateCountdown(timerId, daysId) {
+            const daysElement = document.getElementById(daysId);
+            if (daysElement) {
+                let days = parseInt(daysElement.textContent);
+                if (days > 0) days--;
+                else days = 7; // Reset after expiry
+                daysElement.textContent = days;
+            }
+        }
+
+        // Update countdowns every 24 hours (for demo, we'd normally use actual dates)
+        setInterval(() => {
+            updateCountdown('timer1', 'days1');
+            updateCountdown('timer2', 'days2');
+            updateCountdown('timer3', 'days3');
+            updateCountdown('timer4', 'days4');
+            updateCountdown('timer5', 'days5');
+        }, 86400000); // 24 hours
+    </script>
+</body>
+</html>

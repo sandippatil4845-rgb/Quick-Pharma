@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="QuickPharma Services - Upload Prescription & Get Medicines Fast">
+    <title>Our Services - QuickPharma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        /* ====== SERVICES PAGE STYLES ====== */
+
+        /* Hero Section */
+        .services-hero {
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #3b82f6 100%);
+            color: white;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .services-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .services-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        .services-hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .services-hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.3;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .services-hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .hero-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            color: #10b981;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            text-decoration: none;
+        }
+
+        .hero-cta-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+            background: #f0f0f0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Upload Section */
+        .upload-section {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #f9fafb 0%, white 100%);
+        }
+
+        .upload-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Upload Box */
+        .upload-box-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .upload-box {
+            background: white;
+            border: 3px dashed var(--primary);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(16,185,129,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .upload-box:hover::before {
+            left: 100%;
+        }
+
+        .upload-box:hover {
+            border-color: var(--primary-dark);
+            box-shadow: 0 15px 50px rgba(16, 185, 129, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .upload-box.drag-over {
+            background: var(--primary-light);
+            border-color: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .upload-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .upload-hint {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .upload-formats {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .format-badge {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        .upload-info {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 15px;
+        }
+
+        .upload-features {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 20px;
+            align-items: start;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .feature-item:nth-child(1) { animation-delay: 0.1s; }
+        .feature-item:nth-child(2) { animation-delay: 0.2s; }
+        .feature-item:nth-child(3) { animation-delay: 0.3s; }
+
+        .feature-icon {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text h4 {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .feature-text p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Offers Section */
+        .offers-showcase {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #3b82f6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offers-showcase::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .offers-showcase::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .offers-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .offers-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .offers-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .offers-header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .offer-card:nth-child(1) { animation-delay: 0.1s; }
+        .offer-card:nth-child(2) { animation-delay: 0.2s; }
+        .offer-card:nth-child(3) { animation-delay: 0.3s; }
+        .offer-card:nth-child(4) { animation-delay: 0.4s; }
+        .offer-card:nth-child(5) { animation-delay: 0.5s; }
+        .offer-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .offer-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        }
+
+        .offer-card-header {
+            height: 150px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card:nth-child(2) .offer-card-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .offer-card:nth-child(3) .offer-card-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .offer-card:nth-child(4) .offer-card-header {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .offer-card:nth-child(5) .offer-card-header {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        .offer-card:nth-child(6) .offer-card-header {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .offer-card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .offer-card-body {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .offer-discount {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .offer-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .offer-description {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .offer-code {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-family: monospace;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .offer-code:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .offer-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .offer-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Trust Section */
+        .trust-section {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .trust-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .trust-title {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .trust-title h2 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .trust-card {
+            text-align: center;
+            padding: 40px;
+            border-radius: 16px;
+            background: var(--bg-light);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+            border: 2px solid transparent;
+        }
+
+        .trust-card:nth-child(1) { animation-delay: 0.1s; }
+        .trust-card:nth-child(2) { animation-delay: 0.2s; }
+        .trust-card:nth-child(3) { animation-delay: 0.3s; }
+        .trust-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .trust-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.15);
+            transform: translateY(-8px);
+        }
+
+        .trust-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .trust-card:hover .trust-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .trust-title-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .trust-description {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .services-hero {
+                padding: 80px 20px;
+            }
+
+            .services-hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .services-hero p {
+                font-size: 1rem;
+            }
+
+            .upload-box-wrapper {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .offers-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .trust-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .upload-box {
+                padding: 40px 20px;
+            }
+
+            .upload-icon {
+                font-size: 2.5rem;
+            }
+
+            .offers-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .trust-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .offer-discount {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-hero {
+                padding: 60px 15px;
+            }
+
+            .services-hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .services-hero p {
+                font-size: 0.95rem;
+            }
+
+            .hero-cta-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+
+            .upload-box {
+                padding: 30px 15px;
+            }
+
+            .upload-icon {
+                font-size: 2rem;
+            }
+
+            .trust-card {
+                padding: 25px 15px;
+            }
+
+            .trust-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PRELOADER -->
+    <div id="loading">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="../" class="logo">QuickPharma</a>
+            <div class="nav-links">
+                <a href="../">Home</a>
+                <a href="products.html">Products</a>
+                <a href="services.html">Services</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="account.html" class="cart-icon"><i class="fas fa-user"></i></a>
+                <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ====== HERO SECTION ====== -->
+        <section class="services-hero">
+            <div class="services-hero-content">
+                <h1><i class="fas fa-upload" style="margin-right: 15px;"></i>Upload Prescription & Get Medicines Fast</h1>
+                <p>Share your prescription in seconds and receive genuine medicines at your doorstep within 24 hours. Our licensed pharmacists verify every prescription for your safety.</p>
+                <a href="upload-prescription.html" class="hero-cta-btn">
+                    <i class="fas fa-cloud-upload-alt"></i> Upload Now
+                </a>
+            </div>
+        </section>
+
+        <!-- ====== PRESCRIPTION UPLOAD SECTION ====== -->
+        <section class="upload-section">
+            <div class="upload-container">
+                <div class="section-title">
+                    <h2>Simple & Secure Upload Process</h2>
+                    <p>Get started in 3 simple steps - Select, Upload, and Receive</p>
+                </div>
+
+                <div class="upload-box-wrapper">
+                    <!-- Upload Box -->
+                    <div class="upload-box" id="uploadBox">
+                        <i class="fas fa-file-upload upload-icon"></i>
+                        <div class="upload-text">Drag & Drop Your Prescription</div>
+                        <div class="upload-hint">or click to select from your device</div>
+                        
+                        <div class="upload-formats">
+                            <span class="format-badge"><i class="fas fa-file-pdf"></i> PDF</span>
+                            <span class="format-badge"><i class="fas fa-image"></i> JPG</span>
+                            <span class="format-badge"><i class="fas fa-image"></i> PNG</span>
+                        </div>
+
+                        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                            <i class="fas fa-folder-open"></i> Select File
+                        </button>
+                        <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                        <div class="upload-info">Max file size: 10 MB | Must be dated within 6 months</div>
+                    </div>
+
+                    <!-- Features List -->
+                    <div class="upload-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>100% Secure & Private</h4>
+                                <p>Your prescriptions are encrypted and stored securely. We never share your medical information.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Verified by Pharmacists</h4>
+                                <p>Licensed pharmacists review every prescription within 24 hours to ensure safety and accuracy.</p>
+                            </div>
+                        </div>
+
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Fast Delivery</h4>
+                                <p>Once verified, your medicines are dispatched immediately for same-day or next-day delivery.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== OFFERS SHOWCASE SECTION ====== -->
+        <section class="offers-showcase">
+            <div class="offers-content">
+                <div class="offers-header">
+                    <h2>🎉 Exclusive Offers Just For You</h2>
+                    <p>Get amazing discounts and save big on your first order</p>
+                </div>
+
+                <div class="offers-grid">
+                    <!-- Offer 1 -->
+                    <div class="offer-card">
+                        <div class="offer-card-header">
+                            <i class="fas fa-percent"></i>
+                        </div>
+                        <div class="offer-card-body">
+                            <div class="offer-discount">20%</div>
+                            <div class="offer-title">First Order Discount</div>
+                            <div class="offer-description">Get 20% off on your very first medicine order</div>
+                            <div class="offer-code" onclick="copyCode('NEW20')">NEW20</div>
+                            <button class="offer-btn" onclick="location.href='products.html'">Shop Now</button>
+                        </div>
+                    </div>
+
+                    <!-- Offer 2 -->
+                    <div class="offer-card">
+                        <div class="offer-card-header">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="offer-card-body">
+                            <div class="offer-discount">FREE</div>
+                            <div class="offer-title">Free Delivery</div>
+                            <div class="offer-description">Free delivery on orders above ₹499</div>
+                            <div class="offer-code" onclick="copyCode('FREEDEL')">FREEDEL</div>
+                            <button class="offer-btn" onclick="location.href='products.html'">Order Medicine</button>
+                        </div>
+                    </div>
+
+                    <!-- Offer 3 -->
+                    <div class="offer-card">
+                        <div class="offer-card-header">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="offer-card-body">
+                            <div class="offer-discount">30%</div>
+                            <div class="offer-title">Vitamin Special</div>
+                            <div class="offer-description">30% off on all vitamins and supplements</div>
+                            <div class="offer-code" onclick="copyCode('VITAMINX30')">VITAMINX30</div>
+                            <button class="offer-btn" onclick="location.href='products.html'">View Vitamins</button>
+                        </div>
+                    </div>
+
+                    <!-- Offer 4 -->
+                    <div class="offer-card">
+                        <div class="offer-card-header">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="offer-card-body">
+                            <div class="offer-discount">25%</div>
+                            <div class="offer-title">Family Pack</div>
+                            <div class="offer-description">Buy 3+ items and save 25% on total</div>
+                            <div class="offer-code" onclick="copyCode('FAMILY25')">FAMILY25</div>
+                            <button class="offer-btn" onclick="location.href='products.html'">Shop Family Pack</button>
+                        </div>
+                    </div>
+
+                    <!-- Offer 5 -->
+                    <div class="offer-card">
+                        <div class="offer-card-header">
+                            <i class="fas fa-baby"></i>
+                        </div>
+                        <div class="offer-card-body">
+                            <div class="offer-discount">35%</div>
+                            <div class="offer-title">Baby Care</div>
+                            <div class="offer-description">35% off on selected baby care products</div>
+                            <div class="offer-code" onclick="copyCode('BABYCARE35')">BABYCARE35</div>
+                            <button class="offer-btn" onclick="location.href='products.html'">Buy Baby Care</button>
+                        </div>
+                    </div>
+
+                    <!-- Offer 6 -->
+                    <div class="offer-card">
+                        <div class="offer-card-header">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="offer-card-body">
+                            <div class="offer-discount">15%</div>
+                            <div class="offer-title">Weekend Bonus</div>
+                            <div class="offer-description">Extra 15% off on top of current offers</div>
+                            <div class="offer-code" onclick="copyCode('WEEKEND15')">WEEKEND15</div>
+                            <button class="offer-btn" onclick="location.href='products.html'">Get Bonus</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====== TRUST SECTION ====== -->
+        <section class="trust-section">
+            <div class="trust-container">
+                <div class="trust-title">
+                    <h2>Why Choose QuickPharma?</h2>
+                    <p>We're committed to your health and safety with our trusted services</p>
+                </div>
+
+                <div class="trust-grid">
+                    <!-- Trust Card 1 -->
+                    <div class="trust-card">
+                        <div class="trust-icon">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                        <div class="trust-title-text">100% Genuine Medicines</div>
+                        <div class="trust-description">All products are sourced directly from authorized manufacturers and distributors. Every item is verified for authenticity.</div>
+                    </div>
+
+                    <!-- Trust Card 2 -->
+                    <div class="trust-card">
+                        <div class="trust-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="trust-title-text">Fast Delivery</div>
+                        <div class="trust-description">Same-day delivery in metro cities and next-day delivery in other areas. Your medicines reach you quick and fresh.</div>
+                    </div>
+
+                    <!-- Trust Card 3 -->
+                    <div class="trust-card">
+                        <div class="trust-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="trust-title-text">Verified Pharmacy</div>
+                        <div class="trust-description">Licensed pharmacists available 24/7. We comply with all regulatory requirements and ensure safe dispensing.</div>
+                    </div>
+
+                    <!-- Trust Card 4 -->
+                    <div class="trust-card">
+                        <div class="trust-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="trust-title-text">Secure & Private</div>
+                        <div class="trust-description">Your prescriptions and medical information are encrypted and kept completely confidential. We never share your data.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About QuickPharma</h4>
+                    <p>Your trusted online pharmacy for genuine medicines and healthcare products delivered at your doorstep.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="../">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="services.html">Services</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <a href="https://wa.me/919511738045" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    <a href="mailto:info@quickpharma.com"><i class="fas fa-envelope"></i> Email</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 QuickPharma. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP BUTTON -->
+    <a href="https://wa.me/919511738045" class="whatsapp-btn" title="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="../js/app.js"></script>
+    <script>
+        // Initialize common features
+        setupCommonFeatures();
+
+        // Update cart count
+        function updateCartCount() {
+            const count = cart.length;
+            document.querySelectorAll('.cart-count').forEach(el => el.textContent = count);
+        }
+
+        updateCartCount();
+
+        // Upload box drag & drop
+        const uploadBox = document.getElementById('uploadBox');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadBox.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadBox.classList.add('drag-over');
+        });
+
+        uploadBox.addEventListener('dragleave', () => {
+            uploadBox.classList.remove('drag-over');
+        });
+
+        uploadBox.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadBox.classList.remove('drag-over');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+            }
+        });
+
+        // Copy offer code
+        function copyCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                showAlert('Promo code ' + code + ' copied to clipboard!', 'success');
+            });
+        }
+
+        // Load page
+        window.addEventListener('load', () => {
+            updateCartCount();
+        });
+    </script>
+</body>
+</html>
